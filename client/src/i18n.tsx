@@ -252,6 +252,16 @@ const DICT: Record<string, { zh: string; en: string }> = {
   'whatsNew.mysteryCraftTitle': { zh: '神秘豆可以合成', en: 'Craft Mystery Beans' },
   'whatsNew.mysteryCraftDesc': { zh: '把 3 支同等級的神秘豆合成，有機會變成更高一級的豆子', en: 'Combine 3 same-tier mystery beans for a chance at a rarer one' },
 
+  'beanAdvisor.openTitle': { zh: '新手選豆小幫手', en: 'Bean advisor' },
+  'beanAdvisor.eyebrow': { zh: 'BEAN ADVISOR · 選豆小幫手', en: 'BEAN ADVISOR' },
+  'beanAdvisor.intro': { zh: '嗨！我是選豆小幫手 ☕️ 回答兩個簡單問題，幫你挑幾支適合的豆子！', en: "Hi! I'm your bean advisor ☕️ Answer two quick questions and I'll suggest a few beans for you." },
+  'beanAdvisor.roastQuestion': { zh: '你平常比較喜歡喝哪種烘焙度？', en: 'Which roast level do you usually prefer?' },
+  'beanAdvisor.anyRoast': { zh: '都可以', en: 'No preference' },
+  'beanAdvisor.flavorQuestion': { zh: '想喝到什麼風味？', en: 'What flavor are you in the mood for?' },
+  'beanAdvisor.anyFlavor': { zh: '都可以，給我驚喜', en: 'Surprise me' },
+  'beanAdvisor.resultIntro': { zh: '根據你的回答，這幾支豆子你應該會喜歡：', en: 'Based on your answers, here are a few beans you might like:' },
+  'beanAdvisor.restart': { zh: '🔄 重新測一次', en: '🔄 Start over' },
+
   'a11y.cartEmpty': { zh: '購物車', en: 'Cart' },
   'a11y.cartCount': { zh: '購物車，{count} 件商品', en: 'Cart, {count} items' },
   'a11y.back': { zh: '返回', en: 'Back' },
