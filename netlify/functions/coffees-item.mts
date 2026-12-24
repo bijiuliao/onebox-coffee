@@ -2,6 +2,7 @@ import type { Config } from '@netlify/functions';
 import { getDb } from './lib/db';
 import { toCoffee, json, pathSegments, EDITABLE_COLUMNS, JSON_COLUMNS, type CoffeeRow } from './lib/coffees';
 import { requireAdmin } from './lib/auth';
+import { MYSTERY_TIER_ORDER } from './lib/mysteryDraw';
 
 export default async (req: Request) => {
   const db = getDb();
@@ -41,8 +42,8 @@ export default async (req: Request) => {
       }
     }
 
-    if ('mysteryTier' in body && body.mysteryTier !== null && !['daily', 'rare', 'competition'].includes(body.mysteryTier as string)) {
-      return json({ error: 'mysteryTier must be daily, rare, competition, or null' }, 400);
+    if ('mysteryTier' in body && body.mysteryTier !== null && !(MYSTERY_TIER_ORDER as string[]).includes(body.mysteryTier as string)) {
+      return json({ error: `mysteryTier must be one of ${MYSTERY_TIER_ORDER.join(', ')}, or null` }, 400);
     }
 
     const sets: string[] = [];
