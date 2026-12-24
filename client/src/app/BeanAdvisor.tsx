@@ -133,12 +133,20 @@ export function BeanAdvisor({ coffees }: { coffees: Coffee[] | null }) {
           title={t('beanAdvisor.openTitle')}
           style={{
             position: 'fixed', right: 20, bottom: 24, zIndex: 40,
-            width: 52, height: 52, borderRadius: '50%', background: '#1a1714', color: '#faf8f3',
-            display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22,
-            boxShadow: '0 10px 24px -8px rgba(30,22,16,.5)', cursor: 'pointer',
+            width: 56, height: 56, borderRadius: '50%', background: '#fff',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            boxShadow: '0 10px 24px -8px rgba(30,22,16,.5)', cursor: 'pointer', overflow: 'hidden',
           }}
         >
-          🐱
+          {/* Same onebox cat photo as the cover screen's tap-to-enter mascot
+              (see CoverScreen.tsx) - same multiply blend against a white
+              backing so it reads cleanly rather than showing a hard photo
+              edge inside a small circle. */}
+          <img
+            src="/assets/cat-box.jpg"
+            alt={t('beanAdvisor.openTitle')}
+            style={{ width: 46, height: 46, objectFit: 'contain', mixBlendMode: 'multiply' }}
+          />
         </div>,
         document.body,
       )}
