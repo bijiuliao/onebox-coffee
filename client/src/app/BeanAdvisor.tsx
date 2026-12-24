@@ -117,7 +117,16 @@ export function BeanAdvisor({ coffees }: { coffees: Coffee[] | null }) {
 
   return (
     <>
-      {!open && (
+      {/* Portaled to document.body (not just left as a plain child) - every
+          screen's root div carries a "screen-in" entrance animation that
+          touches `transform`, and because its fill-mode is "both" the
+          browser treats that div as a permanent containing block for any
+          position:fixed descendant, even once the animation has long
+          finished (the computed transform settles to an identity matrix,
+          not the "none" keyword). Left un-portaled, this button would be
+          fixed to the scrolling page content instead of the viewport -
+          scrolling away instead of floating in place. */}
+      {!open && createPortal(
         <div
           onClick={() => setOpen(true)}
           className="press"
@@ -129,8 +138,9 @@ export function BeanAdvisor({ coffees }: { coffees: Coffee[] | null }) {
             boxShadow: '0 10px 24px -8px rgba(30,22,16,.5)', cursor: 'pointer',
           }}
         >
-          🤖
-        </div>
+          🐱
+        </div>,
+        document.body,
       )}
 
       {open && createPortal(
